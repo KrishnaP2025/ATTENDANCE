@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Leave Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Employee Leave Management System</h2>
+
+    <div class="card p-4 shadow">
+        <form action="/apply" method="post" th:object="${leave}">
+
+            <input type="text" class="form-control mb-3"
+                   placeholder="Employee Name"
+                   th:field="*{employeeName}" required>
+
+            <input type="text" class="form-control mb-3"
+                   placeholder="Leave Type"
+                   th:field="*{leaveType}" required>
+
+            <input type="date" class="form-control mb-3"
+                   th:field="*{startDate}" required>
+
+            <input type="date" class="form-control mb-3"
+                   th:field="*{endDate}" required>
+
+            <textarea class="form-control mb-3"
+                      placeholder="Reason"
+                      th:field="*{reason}"></textarea>
+
+            <button class="btn btn-primary w-100">
+                Apply Leave
+            </button>
+        </form>
+    </div>
+
+    <div class="mt-5">
+        <h3>Leave Requests</h3>
+
+        <table class="table table-bordered table-striped mt-3">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="leave : ${leaveList}">
+                <td th:text="${leave.id}"></td>
+                <td th:text="${leave.employeeName}"></td>
+                <td th:text="${leave.leaveType}"></td>
+                <td th:text="${leave.status}"></td>
+
+                <td>
+                    <a th:href="@{'/approve/' + ${leave.id}}"
+                       class="btn btn-success btn-sm">Approve</a>
+
+                    <a th:href="@{'/reject/' + ${leave.id}}"
+                       class="btn btn-danger btn-sm">Reject</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
